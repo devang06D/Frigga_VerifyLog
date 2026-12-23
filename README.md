@@ -107,7 +107,7 @@ review status, and project-level governance metrics.
 
 <p align="center">
   <img
-    src="./assets/screenshots/owner-dashboard.webp"
+    src="./assets/screenshots/owner-dashboard.png"
     alt="VerifyLog Owner Dashboard"
     width="100%"
   />
@@ -128,7 +128,7 @@ and verification progress.
 
 <p align="center">
   <img
-    src="./assets/screenshots/owner-analytics.webp"
+    src="./assets/screenshots/owner-analytics.png"
     alt="VerifyLog Owner Analytics"
     width="100%"
   />
@@ -149,7 +149,7 @@ verification coverage, and lifecycle statuses.
 
 <p align="center">
   <img
-    src="./assets/screenshots/owner-ai.activities.webp"
+    src="./assets/screenshots/owner-ai.activities.png"
     alt="VerifyLog AI Activity Management"
     width="100%"
   />
@@ -169,7 +169,7 @@ authenticated user's assigned workspace permissions.
 
 <p align="center">
   <img
-    src="./assets/screenshots/developer-dashboard.webp"
+    src="./assets/screenshots/developer-dashboard.png"
     alt="VerifyLog Role-Based Workspace Dashboard"
     width="100%"
   />
@@ -190,7 +190,7 @@ their permitted workspace scope.
 
 <p align="center">
   <img
-    src="./assets/screenshots/dev-analytics.webp"
+    src="./assets/screenshots/dev-analytics.png"
     alt="VerifyLog Role-Based Analytics"
     width="100%"
   />
@@ -210,7 +210,7 @@ verification evidence, engineering decisions, and AI usage.
 
 <p align="center">
   <img
-    src="./assets/screenshots/report.webp"
+    src="./assets/screenshots/report.png"
     alt="VerifyLog Reports Interface"
     width="100%"
   />
