@@ -1,0 +1,266 @@
+{
+  "info": {
+    "name": "VerifyLog API",
+    "description": "Synthetic Postman collection for VerifyLog REST API endpoints. Replace placeholder variables locally; do not commit real tokens.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "teamId", "value": "" },
+    { "key": "projectId", "value": "" },
+    { "key": "activityId", "value": "" },
+    { "key": "commitSha", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "API Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Synthetic User\",\n  \"email\": \"user@example.com\",\n  \"password\": \"ReplaceWithStrongPassword123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"ReplaceWithStrongPassword123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teams & Projects",
+      "item": [
+        {
+          "name": "List My Teams",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/teams"
+          }
+        },
+        {
+          "name": "Create Team",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Engineering Team\",\n  \"description\": \"Synthetic demo team\"\n}"
+            },
+            "url": "{{baseUrl}}/teams"
+          }
+        },
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects"
+          }
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo Project\",\n  \"description\": \"Sample repository tracking\",\n  \"repositoryUrl\": \"\"\n}"
+            },
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activities & Verification",
+      "item": [
+        {
+          "name": "Create Activity",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Add JWT validation guard\",\n  \"aiTool\": \"Claude\",\n  \"promptSummary\": \"Generate HS256 JWT validation options\",\n  \"aiContribution\": \"Updated jwt.js helper\",\n  \"manualChanges\": \"\",\n  \"category\": \"authentication\",\n  \"filesTouched\": [\"server/src/utils/jwt.js\"],\n  \"indicators\": { \"modifiesAccessControl\": true }\n}"
+            },
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}/activities"
+          }
+        },
+        {
+          "name": "Update Verification Check",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"completed\": true,\n  \"evidence\": \"Synthetic test evidence\"\n}"
+            },
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}/activities/{{activityId}}/checks/supporting_evidence"
+          }
+        },
+        {
+          "name": "Submit for Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}/activities/{{activityId}}/submit"
+          }
+        },
+        {
+          "name": "Record Review Decision",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outcome\": \"accepted\",\n  \"comments\": \"Independently verified against tests and diff.\"\n}"
+            },
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}/activities/{{activityId}}/review"
+          }
+        },
+        {
+          "name": "Get Audit Timeline",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}/activities/{{activityId}}/audit"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GitHub & Gemini",
+      "item": [
+        {
+          "name": "Get GitHub Repository Metadata",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}/github/repository"
+          }
+        },
+        {
+          "name": "Link GitHub Commit",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sha\": \"{{commitSha}}\",\n  \"syncFiles\": false\n}"
+            },
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}/activities/{{activityId}}/github/commit"
+          }
+        },
+        {
+          "name": "Generate Gemini Recommendations",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"forceRefresh\": false\n}"
+            },
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}/activities/{{activityId}}/recommendations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics & Reports",
+      "item": [
+        {
+          "name": "Analytics Overview",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/teams/{{teamId}}/analytics/overview"
+          }
+        },
+        {
+          "name": "Activity Markdown Report",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/teams/{{teamId}}/projects/{{projectId}}/activities/{{activityId}}/report"
+          }
+        },
+        {
+          "name": "AI Usage Disclosure Report",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activityIds\": [\"{{activityId}}\"],\n  \"title\": \"AI Usage Disclosure Report\",\n  \"notes\": \"Synthetic example\"\n}"
+            },
+            "url": "{{baseUrl}}/teams/{{teamId}}/reports/ai-usage"
+          }
+        }
+      ]
+    }
+  ]
+}
