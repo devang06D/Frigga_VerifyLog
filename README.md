@@ -704,12 +704,12 @@ Frigga_VerifyLog/
 │
 ├── assets/
 │   └── screenshots/
-│       ├── developer-dashboard.webp
-│       ├── dev-analytics.webp
-│       ├── owner-dashboard.webp
-│       ├── owner-analytics.webp
-│       ├── owner-ai.activities.webp
-│       └── report.webp
+│       ├── developer-dashboard.png
+│       ├── dev-analytics.png
+│       ├── owner-dashboard.png
+│       ├── owner-analytics.png
+│       ├── owner-ai.activities.png
+│       └── report.png
 │
 ├── client/                         # React frontend
 │   ├── src/
